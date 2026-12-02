@@ -41,31 +41,7 @@ body {
   background: var(--fundo);
 }
 
-/* banner do campeonato fixo no fundo: fundo.avif é só o recorte dos
-   personagens (a borda esquerda já vem fundida no preto), colado na direita
-   na altura da tela. O véu deixa o conteúdo legível e escurece o pé. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(7, 7, 7, 0.96) 0%, rgba(7, 7, 7, 0.9) 38%, rgba(7, 7, 7, 0.5) 72%, rgba(7, 7, 7, 0.6) 100%),
-    linear-gradient(180deg, rgba(7, 7, 7, 0.15) 0%, rgba(7, 7, 7, 0.6) 55%, rgba(7, 7, 7, 0.92) 100%),
-    url('/assets/fundo.avif') right center / auto 100% no-repeat,
-    var(--fundo);
-}
-
-/* no celular o recorte ocupa a tela toda e escurece mais cedo */
-@media (max-width: 860px) {
-  body::before {
-    background:
-      linear-gradient(180deg, rgba(7, 7, 7, 0.5) 0%, rgba(7, 7, 7, 0.88) 40%, rgba(7, 7, 7, 0.96) 100%),
-      url('/assets/fundo.avif') 60% center / cover no-repeat,
-      var(--fundo);
-  }
-}
+/* fundo liso (sem banner) */
 
 ::selection { background: var(--laranja); color: var(--escuro); }
 
